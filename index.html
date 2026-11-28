@@ -1,23 +1,581 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Zhige Yu - Academic Homepage</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Zhige Yu - Independent Researcher on Chinese Economy.">
+<title>Zhige Yu | Academic Homepage</title>
+
+<style>
+:root {
+  --navy: #17365d;
+  --blue: #315b85;
+  --text: #303844;
+  --muted: #697586;
+  --line: #e5e9ef;
+  --bg: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+a {
+  color: var(--blue);
+  text-decoration: none;
+}
+
+a:hover { text-decoration: underline; }
+
+.container {
+  max-width: 1120px;
+  margin: auto;
+  padding: 0 36px;
+}
+
+/* Navigation */
+
+nav {
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+
+.nav-inner {
+  max-width: 1120px;
+  margin: auto;
+  padding: 17px 36px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  color: var(--navy);
+  font-size: 19px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 23px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+}
+
+.nav-links a { color: #505c6b; }
+
+/* Main layout */
+
+.main {
+  display: grid;
+  grid-template-columns: 270px minmax(0, 1fr);
+  gap: 65px;
+  padding-top: 62px;
+  padding-bottom: 70px;
+}
+
+/* Profile */
+
+.profile {
+  position: sticky;
+  top: 35px;
+  align-self: start;
+}
+
+.avatar {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  background: #eaf0f6;
+  color: var(--navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 43px;
+  margin-bottom: 24px;
+  border: 1px solid #dce5ef;
+}
+
+.profile h1 {
+  color: var(--navy);
+  font-size: 30px;
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+
+.position {
+  font-size: 14px;
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  line-height: 1.8;
+}
+
+.contact {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  line-height: 2.2;
+}
+
+.contact a { display: block; }
+
+/* Content */
+
+.content h2 {
+  color: var(--navy);
+  font-size: 23px;
+  font-weight: normal;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 9px;
+  margin: 0 0 19px;
+}
+
+.content section {
+  margin-bottom: 43px;
+  scroll-margin-top: 25px;
+}
+
+.content p { margin: 0 0 15px; }
+
+.lead {
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+.interests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.tag {
+  background: #f2f5f8;
+  color: #40566d;
+  padding: 5px 11px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+/* Research entries */
+
+.paper {
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.paper:last-child { border-bottom: none; }
+
+.paper-title {
+  color: var(--navy);
+  font-size: 17px;
+  font-weight: bold;
+  line-height: 1.5;
+}
+
+.paper-meta {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.paper p {
+  font-size: 15px;
+  margin-top: 9px;
+  line-height: 1.7;
+}
+
+.paper-links {
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.paper-links a { margin-right: 15px; }
+
+/* Experience */
+
+.entry {
+  margin: 20px 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.entry-title {
+  font-weight: bold;
+  color: var(--navy);
+}
+
+.entry-sub {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.entry-date {
+  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Footer */
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 25px 20px;
+  text-align: center;
+  color: #8993a0;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .container { padding: 0 22px; }
+
+  .nav-inner {
+    padding: 15px 22px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links { gap: 15px; }
+
+  .main {
+    display: block;
+    padding-top: 38px;
+  }
+
+  .profile {
+    position: static;
+    margin-bottom: 48px;
+  }
+
+  .avatar {
+    width: 125px;
+    height: 125px;
+    font-size: 35px;
+  }
+
+  .entry { flex-direction: column; gap: 2px; }
+}
+</style>
 </head>
+
 <body>
-<h1>Zhige Yu</h1>
-<h2>Academic Homepage</h2>
-<p>Ph.D. in Accounting, The University of Hong Kong</p>
-<p>Former Assistant Professor, Xiamen University</p>
 
-<h2>Research Interests</h2>
-<p>Political Economy, Capital Markets, Corporate Investment,
-ESG, Artificial Intelligence and Machine Learning.</p>
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#">Zhige Yu</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
 
-<h2>Working Papers</h2>
-<p>Research papers coming soon.</p>
+<div class="container">
+<div class="main">
 
-<h2>Contact</h2>
-<p>Email: your.email@example.com</p>
+<!-- LEFT PROFILE -->
+
+<aside class="profile">
+
+  <!-- Replace this circle with your professional photo later -->
+  <div class="avatar">ZY</div>
+
+  <h1>Zhige Yu</h1>
+
+  <div class="position">
+    Ph.D. in Accounting<br>
+    The University of Hong Kong<br><br>
+
+    Former Assistant Professor<br>
+    Xiamen University
+  </div>
+
+  <div class="contact">
+    <a href="mailto:YOUR_EMAIL@example.com">
+      Email
+    </a>
+
+    <a href="CV.pdf" target="_blank">
+      Curriculum Vitae
+    </a>
+
+    <a href="YOUR_GOOGLE_SCHOLAR_URL" target="_blank">
+      Google Scholar
+    </a>
+
+    <a href="YOUR_LINKEDIN_URL" target="_blank">
+      LinkedIn
+    </a>
+
+    <a href="https://github.com/YOUR_GITHUB_USERNAME" target="_blank">
+      GitHub
+    </a>
+  </div>
+
+</aside>
+
+
+<!-- RIGHT CONTENT -->
+
+<main class="content">
+
+<section id="about">
+  <h2>About Me</h2>
+
+  <p class="lead">
+    I am an academic researcher with a Ph.D. in Accounting
+    from The University of Hong Kong and previous experience
+    as an Assistant Professor at Xiamen University.
+  </p>
+
+  <p>
+    My research lies at the intersection of accounting,
+    finance, economics, and political economy.
+    I study how political institutions, information,
+    culture, and regulatory environments shape corporate
+    decisions, capital markets, and economic outcomes.
+  </p>
+
+  <p>
+    I am also interested in applying artificial intelligence,
+    natural language processing, and machine learning
+    to empirical research in economics and finance.
+  </p>
+
+  <div class="interests">
+    <span class="tag">Political Economy</span>
+    <span class="tag">Capital Markets</span>
+    <span class="tag">Corporate Finance</span>
+    <span class="tag">ESG</span>
+    <span class="tag">Information Disclosure</span>
+    <span class="tag">AI & Machine Learning</span>
+    <span class="tag">Law & Institutions</span>
+  </div>
+</section>
+
+
+<section id="research">
+  <h2>Research Interests</h2>
+
+  <p>
+    My research focuses on five interconnected areas:
+  </p>
+
+  <p>
+    <strong>Political Economy and Corporate Decisions.</strong>
+    Political communication, institutional changes,
+    geopolitical relationships, and corporate investment.
+  </p>
+
+  <p>
+    <strong>Capital Markets and Financial Economics.</strong>
+    Information environments, financial markets,
+    corporate behavior, and investment decisions.
+  </p>
+
+  <p>
+    <strong>ESG and Corporate Disclosure.</strong>
+    Sustainability information, corporate communication,
+    information asymmetry, and disclosure incentives.
+  </p>
+
+  <p>
+    <strong>Law, Culture, and Institutions.</strong>
+    Cultural heritage, legal institutions,
+    corporate litigation, and economic behavior.
+  </p>
+
+  <p>
+    <strong>Artificial Intelligence and Empirical Research.</strong>
+    NLP, large language models, machine learning,
+    and computational methods for social sciences.
+  </p>
+</section>
+
+
+<section id="publications">
+  <h2>Publications</h2>
+
+  <p>
+    A list of publications will be updated here.
+  </p>
+
+  <!-- Add published papers here when ready -->
+
+</section>
+
+
+<section id="working-papers">
+  <h2>Selected Working Papers</h2>
+
+  <div class="paper">
+    <div class="paper-title">
+      Political Communication and Public Firms' Investments
+      across the Taiwan Strait
+    </div>
+    <div class="paper-meta">
+      Working Paper
+    </div>
+    <p>
+      This paper examines how political communication
+      shapes corporate investment decisions across
+      the Taiwan Strait and influences firms' global
+      investment activities.
+    </p>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title">
+      Confucian Culture and Corporate Litigation
+    </div>
+    <div class="paper-meta">
+      Working Paper
+    </div>
+    <p>
+      This study investigates the relationship between
+      traditional cultural institutions and corporate
+      litigation outcomes, with a focus on legal behavior
+      and litigation fee allocation.
+    </p>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title">
+      Labor Unions and Corporate Information Disclosure
+    </div>
+    <div class="paper-meta">
+      Working Paper
+    </div>
+    <p>
+      This research explores the interaction between
+      labor union bargaining, corporate incentives,
+      and voluntary information disclosure.
+    </p>
+  </div>
+
+</section>
+
+
+<section id="projects">
+  <h2>Research and Technology Projects</h2>
+
+  <div class="paper">
+    <div class="paper-title">
+      AI and ESG Information Analysis
+    </div>
+    <p>
+      Applying NLP and large language models to extract
+      and evaluate corporate ESG information and
+      sustainability-related risks.
+    </p>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title">
+      AI Applications in Legal Analytics
+    </div>
+    <p>
+      Developing machine learning and language-model
+      approaches for legal document analysis,
+      litigation evaluation, and judicial outcomes.
+    </p>
+  </div>
+
+  <div class="paper">
+    <div class="paper-title">
+      Financial Markets and ESG News Analytics
+    </div>
+    <p>
+      Using high-frequency financial data and
+      AI-based ESG information extraction to study
+      market responses to corporate news.
+    </p>
+  </div>
+</section>
+
+
+<section id="experience">
+  <h2>Academic Experience</h2>
+
+  <div class="entry">
+    <div>
+      <div class="entry-title">
+        Xiamen University
+      </div>
+      <div class="entry-sub">
+        Assistant Professor
+      </div>
+    </div>
+    <div class="entry-date">
+      Academic Appointment
+    </div>
+  </div>
+
+  <div class="entry">
+    <div>
+      <div class="entry-title">
+        The University of Hong Kong
+      </div>
+      <div class="entry-sub">
+        Ph.D. in Accounting
+      </div>
+    </div>
+    <div class="entry-date">
+      Doctoral Education
+    </div>
+  </div>
+</section>
+
+
+<section id="contact">
+  <h2>Contact</h2>
+
+  <p>
+    For academic inquiries, research collaboration,
+    or professional opportunities, please feel free
+    to contact me by email.
+  </p>
+
+  <p>
+    Email:
+    <a href="mailto:YOUR_EMAIL@example.com">
+      YOUR_EMAIL@example.com
+    </a>
+  </p>
+</section>
+
+</main>
+</div>
+</div>
+
+<footer>
+  © 2026 Zhige Yu. All rights reserved.
+</footer>
+
 </body>
 </html>
